@@ -273,7 +273,7 @@ const views = [
       <div class="row"><label class="pick ${ready(k) ? "" : "off"}" for="pick${k}"><input type="radio" name="pick" id="pick${k}" data-pick="${k}" ${s.pick === k ? "checked" : ""} ${ready(k) ? "" : "disabled"}>이 구역 고르기</label>
       <button class="link" id="out${k}" data-out="${k}">${zn(k)} ${s.out[k] ? "다시 넣기" : "빼기"}</button></div></div>`).join("")}
     <p id="nextText"><b>${left.length ? (left.length < list.length ? `남은 후보 가운데 돔 그림자 비율이 가장 높은 곳은 ${zn(left[0])}입니다(평균 ${rng(left[0])}).` : "") : "고른 구역을 모두 뺐습니다."}</b></p>
-    <div class="row"><button class="btn" data-go="3" ${s.pick >= 0 ? "" : "disabled"}>고른 구역으로 가이드 만들기</button>${!left.length && next !== undefined ? `<button class="btn plain" data-add="${next}">다음 후보 넣기: ${zn(next)}(${rng(next)})</button>` : ""}</div>`;
+    <div class="row"><button class="btn" data-go="3" ${s.pick >= 0 ? "" : "disabled"}>고른 구역으로 가이드 만들기</button>${s.pick < 0 && left.length ? `<span class="small" id="pickHint">한 구역의 네 항목을 모두 표시하고 '이 구역 고르기'를 누르세요.</span>` : ""}${!left.length && next !== undefined ? `<button class="btn plain" data-add="${next}">다음 후보 넣기: ${zn(next)}(${rng(next)})</button>` : ""}</div>`;
   },
   () => `<h2 tabindex="-1">기획사 전달용 가이드</h2>
     <p class="small note">시연에서 고른 결과입니다. 현장을 확인하지 않았으므로 실제 공연에 쓰면 안 됩니다.</p>
