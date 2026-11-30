@@ -3,23 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root { color-scheme: light } body { margin: 0 } [hidden] { display: none !important }</style>
+<style>:root { color-scheme: only light } body { margin: 0 } [hidden] { display: none !important }</style>
 <title>그늘진 스탠딩 대기 구역</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gothic+A1:wght@700;800&display=swap">
 <style>
 /* 배치: 위에 순서 4개, 아래에 지금 하는 일 하나. 파란색은 돔 그림자와 키보드 위치에만 쓰고 버튼과 순서는 글자색으로 그린다 */
 :root {
   --bg: #ffffff; --panel: #ffffff; --fg: #1c2126; --muted: #59626c; --line: #d9dde1; --edge: #7c8692;
-  --shade: #1f5fa8; --sunlit: #f1eadb; --accent: #1c2126; --on-accent: #ffffff; --note: #8a420a; --sun: #e08a1e; --dome: #e6e8ea;
+  --shade: #1f5fa8; --sunlit: #edf3fa; --accent: #1c2126; --on-accent: #ffffff; --note: #3f4750; --err: #b3261e; --sun: #f2b705; --pick: #111418; --dome: #e9ebee;
+  color-scheme: only light;   /* 다크 모드에서도 밝게 보인다 */
   --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #15191d; --panel: #15191d; --fg: #eceff2; --muted: #a9b2bb; --line: #394149; --edge: #7f8a95;
-  --shade: #5f9fe6; --sunlit: #3a3428; --accent: #eceff2; --on-accent: #15191d; --note: #f0b27a; --sun: #f5a742; --dome: #2d343b; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #15191d; --panel: #15191d; --fg: #eceff2; --muted: #a9b2bb; --line: #394149; --edge: #7f8a95;
-  --shade: #5f9fe6; --sunlit: #3a3428; --accent: #eceff2; --on-accent: #15191d; --note: #f0b27a; --sun: #f5a742; --dome: #2d343b; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); word-break: keep-all; overflow-wrap: anywhere }
 .page { max-width: 960px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px }
@@ -47,7 +42,7 @@ p { margin: 0; max-width: 46em; text-wrap: pretty }
 .fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 12px }
 .fields label { display: grid; gap: 4px; min-width: 0 }
 .field { width: 100%; min-width: 0; min-height: 46px }
-.err { color: var(--note); font-weight: 500 }
+.err { color: var(--err); font-weight: 500 }
 .field, select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--edge); border-radius: 4px; padding: 9px 10px }
 .now { max-width: none; border-block: 1px solid var(--line); padding-block: 16px; display: grid; gap: 4px }
 .now .top { font: 800 2rem/1.25 var(--display) }
@@ -221,7 +216,7 @@ function map(vals, az, mark) {
   let o = "", top = "";
   D.forEach((d, k) => {
     const a = k * 45 - 22.5, b = a + 45, v = vals[k], on = mark.includes(k), [x1, y1] = pt(118, a), [x2, y2] = pt(118, b), [x3, y3] = pt(72, b), [x4, y4] = pt(72, a), [tx, ty] = pt(148, k * 45);
-    const path = `<path d="M${x1} ${y1}A118 118 0 0 1 ${x2} ${y2}L${x3} ${y3}A72 72 0 0 0 ${x4} ${y4}Z" style="fill:var(--sunlit);fill:color-mix(in srgb, var(--shade) ${v.toFixed(0)}%, var(--sunlit));stroke:${on ? "var(--sun)" : "var(--panel)"};stroke-width:${on ? 5 : 2}"/>`;
+    const path = `<path d="M${x1} ${y1}A118 118 0 0 1 ${x2} ${y2}L${x3} ${y3}A72 72 0 0 0 ${x4} ${y4}Z" style="fill:var(--sunlit);fill:color-mix(in srgb, var(--shade) ${v.toFixed(0)}%, var(--sunlit));stroke:${on ? "var(--pick)" : "var(--panel)"};stroke-width:${on ? 5 : 2}"/>`;
     if (on) top += path; else o += path;
     o += `<text x="${tx}" y="${ty - 8}" font-size="14">${d}</text><text x="${tx}" y="${+ty + 10}" font-size="15" font-weight="700">${pct(v)}</text>`;
   });
